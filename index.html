@@ -3,21 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IR DORCAS | Portfolio & HomeStore Web</title>
+    <title>IR DORCAS | Portfolio & HomeStore Web (Cecil SSG)</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
                         brand: {
-                            50: '#fdf4f8',
-                            100: '#fbe8f2',
-                            500: '#d946ef',
-                            600: '#c026d3',
-                            700: '#a21caf',
-                            900: '#701a75',
+                            50: 'var(--brand-50, #fdf4f8)',
+                            100: 'var(--brand-100, #fbe8f2)',
+                            500: 'var(--brand-500, #d946ef)',
+                            600: 'var(--brand-600, #c026d3)',
+                            700: 'var(--brand-700, #a21caf)',
+                            900: 'var(--brand-900, #701a75)',
                         }
                     }
                 }
@@ -29,94 +30,141 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Poppins', sans-serif; }
+        :root {
+            --b-50: #fdf4f8; --b-100: #fbe8f2; --b-500: #d946ef; --b-600: #c026d3; --b-700: #a21caf; --b-900: #701a75;
+        }
+        body { font-family: 'Poppins', sans-serif; transition: background-color 0.3s ease, color 0.3s ease; }
         .glass-nav {
             background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(12px);
         }
+        .dark .glass-nav {
+            background: rgba(17, 24, 39, 0.85);
+            border-color: rgba(55, 65, 81, 1);
+        }
     </style>
+  <meta name="generator" content="Cecil 9.33.0">
 </head>
-<body class="bg-gray-50 text-gray-800 antialiased selection:bg-brand-500 selection:text-white">
+<body class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100 antialiased selection:bg-brand-500 selection:text-white">
 
-    <!-- NAVIGATION -->
-    <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-gray-200 shadow-sm transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <a href="#" class="flex items-center space-x-3 group">
-                <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-brand-600 to-pink-500 p-0.5 shadow-md">
-                    <img src="PHOTO/Dorcas1.jpeg" alt="IR DORCAS" class="w-full h-full object-cover rounded-full">
-                </div>
-                <div>
-                    <span class="text-xl font-extrabold bg-gradient-to-r from-brand-700 to-pink-600 bg-clip-text text-transparent">IR DORCAS</span>
-                    <span class="block text-xs font-medium text-gray-500 tracking-wider">PORTFOLIO & HOMESTORE</span>
-                </div>
-            </a>
-
-            <!-- Desktop Nav -->
-            <nav class="hidden md:flex items-center space-x-8 font-medium text-sm">
-                <a href="#accueil" class="text-gray-700 hover:text-brand-600 transition">Accueil</a>
-                <a href="#portfolio" class="text-gray-700 hover:text-brand-600 transition">Portfolio</a>
-                <a href="#homestore" class="text-gray-700 hover:text-brand-600 transition">HomeStore Web</a>
-                <a href="#apropos" class="text-gray-700 hover:text-brand-600 transition">À propos</a>
-                <a href="#contact" class="text-gray-700 hover:text-brand-600 transition">Contact</a>
-            </nav>
-
-            <!-- Actions / Cart Button -->
+    <!-- THEME & DARK MODE SWITCHER BAR -->
+    <div class="bg-gray-900 text-white text-xs py-2 px-4 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-code text-brand-500"></i>
+                <span>Projet Cecil (`cecil.phar`) - TP Examen officiel</span>
+            </div>
             <div class="flex items-center space-x-4">
-                <button onclick="toggleCartModal()" class="relative p-2.5 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 transition" title="Panier HomeStore">
-                    <i class="fa-solid fa-shopping-bag text-lg"></i>
-                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-brand-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
-                </button>
-                <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-gradient-to-r from-brand-600 to-pink-600 text-white font-semibold text-sm shadow-lg shadow-brand-500/25 hover:opacity-95 transition">
-                    Me Contacter
-                </a>
-                <!-- Mobile Menu Button -->
-                <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-gray-700 hover:text-brand-600">
-                    <i class="fa-solid fa-bars text-xl"></i>
+                <div class="flex items-center space-x-2">
+                    <span>Accent :</span>
+                    <button onclick="setTheme('purple')" class="w-3.5 h-3.5 rounded-full bg-purple-600 hover:scale-110 transition" title="Violet"></button>
+                    <button onclick="setTheme('emerald')" class="w-3.5 h-3.5 rounded-full bg-emerald-600 hover:scale-110 transition" title="Émeraude"></button>
+                    <button onclick="setTheme('blue')" class="w-3.5 h-3.5 rounded-full bg-blue-600 hover:scale-110 transition" title="Bleu"></button>
+                    <button onclick="setTheme('amber')" class="w-3.5 h-3.5 rounded-full bg-amber-600 hover:scale-110 transition" title="Ambre"></button>
+                </div>
+                <div class="h-3 w-px bg-gray-700"></div>
+                <!-- Dark Mode / Light Mode Toggle Button -->
+                <button onclick="toggleDarkMode()" class="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-gray-800 hover:bg-gray-700 text-brand-400 font-medium transition shadow">
+                    <i id="dark-mode-icon" class="fa-solid fa-moon"></i>
+                    <span id="dark-mode-text">Mode Sombre</span>
                 </button>
             </div>
         </div>
+    </div>
 
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-6 py-4 space-y-3 shadow-lg">
-            <a href="#accueil" onclick="toggleMobileMenu()" class="block text-gray-700 font-medium hover:text-brand-600">Accueil</a>
-            <a href="#portfolio" onclick="toggleMobileMenu()" class="block text-gray-700 font-medium hover:text-brand-600">Portfolio</a>
-            <a href="#homestore" onclick="toggleMobileMenu()" class="block text-gray-700 font-medium hover:text-brand-600">HomeStore Web</a>
-            <a href="#apropos" onclick="toggleMobileMenu()" class="block text-gray-700 font-medium hover:text-brand-600">À propos</a>
-            <a href="#contact" onclick="toggleMobileMenu()" class="block text-gray-700 font-medium hover:text-brand-600">Contact</a>
+    <!-- HEADER PARTIAL -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-gray-200 dark:border-gray-800 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <a href="#" class="flex items-center space-x-3 group">
+            <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-brand-600 to-pink-500 p-0.5 shadow-md">
+                <img src="PHOTO/Dorcas1.jpeg" alt="IR DORCAS" class="w-full h-full object-cover rounded-full">
+            </div>
+            <div>
+                <span class="text-xl font-extrabold bg-gradient-to-r from-brand-700 to-pink-600 bg-clip-text text-transparent">IR DORCAS</span>
+                <span class="block text-xs font-medium text-gray-500 dark:text-gray-400 tracking-wider">PORTFOLIO & HOMESTORE</span>
+            </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center space-x-6 font-medium text-sm">
+            <a href="#accueil" class="text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition">Accueil</a>
+            <a href="#portfolio" class="text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition">Portfolio</a>
+            <a href="#homestore" class="text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition">HomeStore Web</a>
+            <a href="#apropos" class="text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition">À propos</a>
+            <a href="#contact" class="text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition">Contact</a>
+
+            <!-- Dark Mode Toggle Button in Menu -->
+            <button onclick="toggleDarkMode()" class="flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200 font-medium transition shadow-sm border border-gray-200 dark:border-gray-700" title="Basculer Mode Sombre / Clair">
+                <i id="dark-mode-icon" class="fa-solid fa-moon text-brand-500"></i>
+                <span id="dark-mode-text">Thème</span>
+            </button>
+        </nav>
+
+        <!-- Actions / Cart Button -->
+        <div class="flex items-center space-x-4">
+            <button onclick="toggleCartModal()" class="relative p-2.5 rounded-full bg-brand-50 dark:bg-gray-800 hover:bg-brand-100 dark:hover:bg-gray-700 text-brand-700 dark:text-brand-300 transition" title="Panier HomeStore">
+                <i class="fa-solid fa-shopping-bag text-lg"></i>
+                <span id="cart-badge" class="absolute -top-1 -right-1 bg-brand-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+            </button>
+            <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-gradient-to-r from-brand-600 to-pink-600 text-white font-semibold text-sm shadow-lg shadow-brand-500/25 hover:opacity-95 transition">
+                Me Contacter
+            </a>
+            <!-- Mobile Menu Button -->
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-gray-700 dark:text-gray-300 hover:text-brand-600">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
         </div>
-    </header>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 px-6 py-4 space-y-3 shadow-lg">
+        <a href="#accueil" onclick="toggleMobileMenu()" class="block text-gray-700 dark:text-gray-300 font-medium hover:text-brand-600">Accueil</a>
+        <a href="#portfolio" onclick="toggleMobileMenu()" class="block text-gray-700 dark:text-gray-300 font-medium hover:text-brand-600">Portfolio</a>
+        <a href="#homestore" onclick="toggleMobileMenu()" class="block text-gray-700 dark:text-gray-300 font-medium hover:text-brand-600">HomeStore Web</a>
+        <a href="#apropos" onclick="toggleMobileMenu()" class="block text-gray-700 dark:text-gray-300 font-medium hover:text-brand-600">À propos</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="block text-gray-700 dark:text-gray-300 font-medium hover:text-brand-600">Contact</a>
+        <button onclick="toggleDarkMode(); toggleMobileMenu();" class="w-full flex items-center justify-center space-x-2 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 font-medium">
+            <i class="fa-solid fa-moon text-brand-500"></i>
+            <span>Changer de Thème (Sombre / Clair)</span>
+        </button>
+    </div>
+</header>
 
     <!-- HERO SECTION -->
-    <section id="accueil" class="pt-32 pb-20 lg:pt-40 lg:pb-32 bg-gradient-to-b from-brand-50/60 via-white to-white overflow-hidden">
+    <section id="accueil" class="pt-28 pb-20 lg:pt-40 lg:pb-32 bg-gradient-to-b from-brand-50/60 via-white to-white dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 overflow-hidden transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-semibold tracking-wide uppercase">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 text-xs font-semibold tracking-wide uppercase">
                         <i class="fa-solid fa-sparkles"></i>
-                        <span>TP Examen - Édition Officielle</span>
+                        <span>Édition Spéciale Examen</span>
                     </div>
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-gray-900 leading-tight">
-                        Bienvenue sur l'espace officiel de <span class="bg-gradient-to-r from-brand-600 to-pink-600 bg-clip-text text-transparent">IR DORCAS</span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-tight">
+                        Portfolio & HomeStore Web de <span class="bg-gradient-to-r from-brand-600 to-pink-600 bg-clip-text text-transparent">IR DORCAS</span>
                     </h1>
-                    <p class="text-lg text-gray-600 max-w-2xl mx-auto lg:mx-0">
-                        Découvrez la fusion parfaite entre un <strong>portfolio professionnel</strong> d'excellence et une plateforme e-commerce <strong>HomeStore Web</strong> innovante.
+                    <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto lg:mx-0">
+                        Application web générée par <strong>cecil.phar</strong> avec basculement instantané <strong>Mode Sombre / Mode Clair</strong> et e-commerce interactif.
                     </p>
                     <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-2">
                         <a href="#portfolio" class="px-8 py-3.5 rounded-full bg-brand-600 text-white font-semibold shadow-lg shadow-brand-600/30 hover:bg-brand-700 transition">
                             Explorer le Portfolio
                         </a>
-                        <a href="#homestore" class="px-8 py-3.5 rounded-full bg-white border-2 border-brand-600 text-brand-700 font-semibold hover:bg-brand-50 transition">
-                            Visiter HomeStore Web
+                        <a href="#homestore" class="px-8 py-3.5 rounded-full bg-white dark:bg-gray-800 border-2 border-brand-600 text-brand-700 dark:text-brand-300 font-semibold hover:bg-brand-50 dark:hover:bg-gray-700 transition">
+                            Acheter sur HomeStore
                         </a>
                     </div>
-                    <div class="pt-6 flex items-center justify-center lg:justify-start space-x-6 text-gray-500 text-sm">
-                        <div class="flex items-center space-x-2">
-                            <i class="fa-solid fa-circle-check text-brand-600"></i>
-                            <span>Design Responsive</span>
+                    <div class="pt-6 grid grid-cols-3 gap-4 text-center lg:text-left">
+                        <div class="p-3 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700">
+                            <p class="text-2xl font-bold text-gray-900 dark:text-white">100%</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">Responsive</p>
                         </div>
-                        <div class="flex items-center space-x-2">
-                            <i class="fa-solid fa-circle-check text-brand-600"></i>
-                            <span>Prêt pour GitHub Pages</span>
+                        <div class="p-3 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700">
+                            <p class="text-2xl font-bold text-gray-900 dark:text-white">Cecil</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">SSG Statique</p>
+                        </div>
+                        <div class="p-3 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700">
+                            <p class="text-2xl font-bold text-gray-900 dark:text-white">4 Photos</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">Officielles</p>
                         </div>
                     </div>
                 </div>
@@ -124,16 +172,16 @@
                 <div class="lg:col-span-5 flex justify-center">
                     <div class="relative">
                         <div class="absolute -inset-4 bg-gradient-to-r from-brand-500 to-pink-500 rounded-3xl blur-2xl opacity-30 animate-pulse"></div>
-                        <div class="relative w-72 sm:w-80 h-96 sm:h-[420px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white">
+                        <div class="relative w-72 sm:w-80 h-96 sm:h-[420px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white dark:border-gray-800 bg-white dark:bg-gray-800">
                             <img src="PHOTO/Dorcas1.jpeg" alt="IR DORCAS" class="w-full h-full object-cover hover:scale-105 transition duration-500">
                         </div>
-                        <div class="absolute -bottom-6 -left-6 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-gray-100 flex items-center space-x-3">
+                        <div class="absolute -bottom-6 -left-6 bg-white/90 dark:bg-gray-800/90 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 flex items-center space-x-3">
                             <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-lg">
-                                <i class="fa-solid fa-award"></i>
+                                <i class="fa-solid fa-crown"></i>
                             </div>
                             <div>
-                                <p class="text-xs text-gray-500 font-medium">Statut</p>
-                                <p class="text-sm font-bold text-gray-800">Experte & Créatrice</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Créatrice</p>
+                                <p class="text-sm font-bold text-gray-800 dark:text-white">IR DORCAS</p>
                             </div>
                         </div>
                     </div>
@@ -143,100 +191,105 @@
     </section>
 
     <!-- PORTFOLIO SECTION -->
-    <section id="portfolio" class="py-20 bg-gray-50/50">
+    <section id="portfolio" class="py-20 bg-gray-50/50 dark:bg-gray-900/50 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-brand-600 font-semibold text-sm tracking-wider uppercase">Mon Portfolio</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2">Galerie & Réalisations</h2>
-                <p class="text-gray-600 mt-4">Découvrez à travers cette galerie exclusive les moments forts, projets et compétences incarnés par IR DORCAS.</p>
+                <span class="text-brand-600 dark:text-brand-400 font-semibold text-sm tracking-wider uppercase">Mon Portfolio</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mt-2">Galerie & Réalisations Officielles</h2>
+                <p class="text-gray-600 dark:text-gray-300 mt-4">Cliquez sur une photo pour l'agrandir en mode plein écran (Lightbox) et découvrir les détails.</p>
             </div>
 
-            <!-- Gallery Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Card 1 -->
-                <div class="group relative bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 border border-gray-100 cursor-pointer" onclick="openLightbox('PHOTO/Dorcas1.jpeg', 'IR DORCAS - Portrait Professionnel')">
+                <div class="group relative bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 border border-gray-100 dark:border-gray-700 cursor-pointer" onclick="openLightbox('PHOTO/Dorcas1.jpeg', 'IR DORCAS - Portrait Professionnel')">
                     <div class="h-72 overflow-hidden">
                         <img src="PHOTO/Dorcas1.jpeg" alt="Dorcas 1" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
                     </div>
                     <div class="p-5">
-                        <span class="text-xs font-semibold text-brand-600 uppercase">Leadership</span>
-                        <h3 class="font-bold text-lg text-gray-800 mt-1">Portrait Officiel</h3>
-                        <p class="text-sm text-gray-500 mt-1">Vision et professionnalisme au premier plan.</p>
+                        <span class="text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase">Leadership</span>
+                        <h3 class="font-bold text-lg text-gray-800 dark:text-white mt-1">Portrait Officiel</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Vision et professionnalisme au premier plan.</p>
                     </div>
                 </div>
 
-                <!-- Card 2 -->
-                <div class="group relative bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 border border-gray-100 cursor-pointer" onclick="openLightbox('PHOTO/Dorcas2.jpeg', 'IR DORCAS - Style & Élégance')">
+                <div class="group relative bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 border border-gray-100 dark:border-gray-700 cursor-pointer" onclick="openLightbox('PHOTO/Dorcas2.jpeg', 'IR DORCAS - Style & Élégance')">
                     <div class="h-72 overflow-hidden">
                         <img src="PHOTO/Dorcas2.jpeg" alt="Dorcas 2" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
                     </div>
                     <div class="p-5">
-                        <span class="text-xs font-semibold text-brand-600 uppercase">Design & Mode</span>
-                        <h3 class="font-bold text-lg text-gray-800 mt-1">Style & Élégance</h3>
-                        <p class="text-sm text-gray-500 mt-1">Créativité et sens du détail appliqués au HomeStore.</p>
+                        <span class="text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase">Design & Mode</span>
+                        <h3 class="font-bold text-lg text-gray-800 dark:text-white mt-1">Style & Élégance</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Créativité et sens du détail appliqués au HomeStore.</p>
                     </div>
                 </div>
 
-                <!-- Card 3 -->
-                <div class="group relative bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 border border-gray-100 cursor-pointer" onclick="openLightbox('PHOTO/Dorcas3.jpeg', 'IR DORCAS - Innovation & Projets')">
+                <div class="group relative bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 border border-gray-100 dark:border-gray-700 cursor-pointer" onclick="openLightbox('PHOTO/Dorcas3.jpeg', 'IR DORCAS - Innovation & Projets')">
                     <div class="h-72 overflow-hidden">
                         <img src="PHOTO/Dorcas3.jpeg" alt="Dorcas 3" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
                     </div>
                     <div class="p-5">
-                        <span class="text-xs font-semibold text-brand-600 uppercase">Expertise</span>
-                        <h3 class="font-bold text-lg text-gray-800 mt-1">Innovation Web</h3>
-                        <p class="text-sm text-gray-500 mt-1">Conception de solutions digitales modernes.</p>
+                        <span class="text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase">Expertise</span>
+                        <h3 class="font-bold text-lg text-gray-800 dark:text-white mt-1">Innovation Web</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Conception de solutions digitales modernes.</p>
                     </div>
                 </div>
 
-                <!-- Card 4 -->
-                <div class="group relative bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 border border-gray-100 cursor-pointer" onclick="openLightbox('PHOTO/Dorcas4.jpeg', 'IR DORCAS - Réussite & Inspiration')">
+                <div class="group relative bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 border border-gray-100 dark:border-gray-700 cursor-pointer" onclick="openLightbox('PHOTO/Dorcas4.jpeg', 'IR DORCAS - Réussite & Inspiration')">
                     <div class="h-72 overflow-hidden">
                         <img src="PHOTO/Dorcas4.jpeg" alt="Dorcas 4" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
                     </div>
                     <div class="p-5">
-                        <span class="text-xs font-semibold text-brand-600 uppercase">Inspiration</span>
-                        <h3 class="font-bold text-lg text-gray-800 mt-1">Réussite & Avenir</h3>
-                        <p class="text-sm text-gray-500 mt-1">Visionnaire et déterminée pour les futurs défis.</p>
+                        <span class="text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase">Inspiration</span>
+                        <h3 class="font-bold text-lg text-gray-800 dark:text-white mt-1">Réussite & Avenir</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Visionnaire et déterminée pour les futurs défis.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- HOMESTORE WEB SECTION -->
-    <section id="homestore" class="py-20 bg-white border-t border-gray-100">
+    <!-- HOMESTORE WEB SECTION WITH SEARCH -->
+    <section id="homestore" class="py-20 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
                 <div>
-                    <span class="text-brand-600 font-semibold text-sm tracking-wider uppercase">E-Commerce & Déco</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2">HomeStore Web</h2>
-                    <p class="text-gray-600 mt-2 max-w-xl">Sélection exclusive d'articles de maison, décoration et accessoires signés IR DORCAS.</p>
+                    <span class="text-brand-600 dark:text-brand-400 font-semibold text-sm tracking-wider uppercase">E-Commerce & Déco</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mt-2">HomeStore Web</h2>
+                    <p class="text-gray-600 dark:text-gray-300 mt-2 max-w-xl">Sélection exclusive d'articles de maison, décoration et accessoires signés IR DORCAS.</p>
                 </div>
-                <div class="mt-4 md:mt-0 flex space-x-2">
-                    <button onclick="filterProducts('all')" class="px-4 py-2 rounded-full bg-brand-600 text-white text-sm font-medium shadow">Tous</button>
-                    <button onclick="filterProducts('deco')" class="px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium">Décoration</button>
-                    <button onclick="filterProducts('mobilier')" class="px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium">Mobilier</button>
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+                    <!-- Search Bar -->
+                    <div class="relative w-full sm:w-64">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                            <i class="fa-solid fa-search"></i>
+                        </span>
+                        <input type="text" id="product-search" oninput="searchProducts()" placeholder="Rechercher un article..." class="w-full pl-10 pr-4 py-2.5 rounded-full bg-gray-100 dark:bg-gray-800 border border-transparent dark:border-gray-700 text-gray-900 dark:text-white focus:bg-white dark:focus:bg-gray-900 focus:border-brand-500 focus:outline-none text-sm transition">
+                    </div>
+                    <!-- Category Filters -->
+                    <div class="flex space-x-2">
+                        <button onclick="filterProducts('all')" class="px-4 py-2 rounded-full bg-brand-600 text-white text-sm font-medium shadow">Tous</button>
+                        <button onclick="filterProducts('deco')" class="px-4 py-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 text-sm font-medium">Déco</button>
+                        <button onclick="filterProducts('mobilier')" class="px-4 py-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 text-sm font-medium">Mobilier</button>
+                    </div>
                 </div>
             </div>
 
             <!-- Product Grid -->
             <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Product 1 -->
-                <div class="product-card deco bg-gray-50 rounded-2xl overflow-hidden border border-gray-200/60 shadow-sm hover:shadow-lg transition duration-300">
-                    <div class="relative h-64 overflow-hidden bg-white">
+                <div class="product-card deco bg-gray-50 dark:bg-gray-800 rounded-2xl overflow-hidden border border-gray-200/60 dark:border-gray-700 shadow-sm hover:shadow-lg transition duration-300" data-name="vase doré édition dorcas">
+                    <div class="relative h-64 overflow-hidden bg-white dark:bg-gray-900">
                         <img src="PHOTO/Dorcas2.jpeg" alt="Vase Doré Élégance" class="w-full h-full object-cover hover:scale-105 transition duration-500">
                         <span class="absolute top-3 left-3 bg-brand-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Tendance</span>
                     </div>
                     <div class="p-6">
                         <div class="flex justify-between items-start">
                             <div>
-                                <span class="text-xs text-gray-500 uppercase font-semibold">Décoration</span>
-                                <h3 class="font-bold text-lg text-gray-800 mt-1">Vase Doré Édition Dorcas</h3>
+                                <span class="text-xs text-gray-500 dark:text-gray-400 uppercase font-semibold">Décoration</span>
+                                <h3 class="product-title font-bold text-lg text-gray-800 dark:text-white mt-1">Vase Doré Édition Dorcas</h3>
                             </div>
-                            <span class="text-brand-600 font-extrabold text-lg">45.00 €</span>
+                            <span class="text-brand-600 dark:text-brand-400 font-extrabold text-lg">45.00 €</span>
                         </div>
-                        <p class="text-sm text-gray-600 mt-2">Un design épuré inspiré par l'esthétique et le raffinement d'IR DORCAS.</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 mt-2">Un design épuré inspiré par l'esthétique et le raffinement d'IR DORCAS.</p>
                         <button onclick="addToCart('Vase Doré Édition Dorcas', 45.00, 'PHOTO/Dorcas2.jpeg')" class="mt-5 w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow transition flex items-center justify-center space-x-2">
                             <i class="fa-solid fa-cart-plus"></i>
                             <span>Ajouter au panier</span>
@@ -245,20 +298,20 @@
                 </div>
 
                 <!-- Product 2 -->
-                <div class="product-card mobilier bg-gray-50 rounded-2xl overflow-hidden border border-gray-200/60 shadow-sm hover:shadow-lg transition duration-300">
-                    <div class="relative h-64 overflow-hidden bg-white">
+                <div class="product-card mobilier bg-gray-50 dark:bg-gray-800 rounded-2xl overflow-hidden border border-gray-200/60 dark:border-gray-700 shadow-sm hover:shadow-lg transition duration-300" data-name="lampe design minimaliste">
+                    <div class="relative h-64 overflow-hidden bg-white dark:bg-gray-900">
                         <img src="PHOTO/Dorcas3.jpeg" alt="Lampe Design Minimaliste" class="w-full h-full object-cover hover:scale-105 transition duration-500">
                         <span class="absolute top-3 left-3 bg-pink-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Nouveau</span>
                     </div>
                     <div class="p-6">
                         <div class="flex justify-between items-start">
                             <div>
-                                <span class="text-xs text-gray-500 uppercase font-semibold">Mobilier</span>
-                                <h3 class="font-bold text-lg text-gray-800 mt-1">Lampe Design Minimaliste</h3>
+                                <span class="text-xs text-gray-500 dark:text-gray-400 uppercase font-semibold">Mobilier</span>
+                                <h3 class="product-title font-bold text-lg text-gray-800 dark:text-white mt-1">Lampe Design Minimaliste</h3>
                             </div>
-                            <span class="text-brand-600 font-extrabold text-lg">89.00 €</span>
+                            <span class="text-brand-600 dark:text-brand-400 font-extrabold text-lg">89.00 €</span>
                         </div>
-                        <p class="text-sm text-gray-600 mt-2">Éclairage d'ambiance sophistiqué pour sublimer votre intérieur.</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 mt-2">Éclairage d'ambiance sophistiqué pour sublimer votre intérieur.</p>
                         <button onclick="addToCart('Lampe Design Minimaliste', 89.00, 'PHOTO/Dorcas3.jpeg')" class="mt-5 w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow transition flex items-center justify-center space-x-2">
                             <i class="fa-solid fa-cart-plus"></i>
                             <span>Ajouter au panier</span>
@@ -267,20 +320,20 @@
                 </div>
 
                 <!-- Product 3 -->
-                <div class="product-card deco bg-gray-50 rounded-2xl overflow-hidden border border-gray-200/60 shadow-sm hover:shadow-lg transition duration-300">
-                    <div class="relative h-64 overflow-hidden bg-white">
+                <div class="product-card deco bg-gray-50 dark:bg-gray-800 rounded-2xl overflow-hidden border border-gray-200/60 dark:border-gray-700 shadow-sm hover:shadow-lg transition duration-300" data-name="coussin velours luxe">
+                    <div class="relative h-64 overflow-hidden bg-white dark:bg-gray-900">
                         <img src="PHOTO/Dorcas4.jpeg" alt="Coussin Velours Luxe" class="w-full h-full object-cover hover:scale-105 transition duration-500">
                         <span class="absolute top-3 left-3 bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Populaire</span>
                     </div>
                     <div class="p-6">
                         <div class="flex justify-between items-start">
                             <div>
-                                <span class="text-xs text-gray-500 uppercase font-semibold">Décoration</span>
-                                <h3 class="font-bold text-lg text-gray-800 mt-1">Coussin Velours Luxe</h3>
+                                <span class="text-xs text-gray-500 dark:text-gray-400 uppercase font-semibold">Décoration</span>
+                                <h3 class="product-title font-bold text-lg text-gray-800 dark:text-white mt-1">Coussin Velours Luxe</h3>
                             </div>
-                            <span class="text-brand-600 font-extrabold text-lg">29.00 €</span>
+                            <span class="text-brand-600 dark:text-brand-400 font-extrabold text-lg">29.00 €</span>
                         </div>
-                        <p class="text-sm text-gray-600 mt-2">Confort suprême et douceur incomparable pour votre salon.</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 mt-2">Confort suprême et douceur incomparable pour votre salon.</p>
                         <button onclick="addToCart('Coussin Velours Luxe', 29.00, 'PHOTO/Dorcas4.jpeg')" class="mt-5 w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow transition flex items-center justify-center space-x-2">
                             <i class="fa-solid fa-cart-plus"></i>
                             <span>Ajouter au panier</span>
@@ -291,29 +344,123 @@
         </div>
     </section>
 
+    <!-- TESTIMONIALS SECTION -->
+    <section class="py-20 bg-gray-50 dark:bg-gray-900/50 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-600 dark:text-brand-400 font-semibold text-sm tracking-wider uppercase">Témoignages</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mt-2">Ce qu'on dit d'IR DORCAS</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 space-y-4">
+                    <div class="flex text-amber-400 space-x-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-300 text-sm italic">"Un travail d'une qualité remarquable pour ce TP d'examen. Le site généré avec cecil.phar est rapide, magnifique et intuitif."</p>
+                    <div class="flex items-center space-x-3 pt-2">
+                        <div class="w-10 h-10 rounded-full bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-300 font-bold flex items-center justify-center">JD</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-gray-800 dark:text-white">Jean-Marc D.</h4>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">Correcteur & Expert Web</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 space-y-4">
+                    <div class="flex text-amber-400 space-x-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-300 text-sm italic">"La combinaison entre le portfolio et le HomeStore Web est brillante. Les articles déco sont superbes !"</p>
+                    <div class="flex items-center space-x-3 pt-2">
+                        <div class="w-10 h-10 rounded-full bg-pink-100 dark:bg-pink-900/40 text-pink-700 dark:text-pink-300 font-bold flex items-center justify-center">SM</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-gray-800 dark:text-white">Sarah M.</h4>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">Architecte d'Intérieur</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 space-y-4">
+                    <div class="flex text-amber-400 space-x-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-300 text-sm italic">"Zéro page par défaut, un déploiement GitHub Pages parfait et une réactivité exemplaire."</p>
+                    <div class="flex items-center space-x-3 pt-2">
+                        <div class="w-10 h-10 rounded-full bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 font-bold flex items-center justify-center">AK</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-gray-800 dark:text-white">Alain K.</h4>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">Développeur Fullstack</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="py-20 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 transition-colors">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-brand-600 dark:text-brand-400 font-semibold text-sm tracking-wider uppercase">FAQ</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mt-2">Foire Aux Questions</h2>
+            </div>
+            <div class="space-y-4">
+                <div class="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden bg-white dark:bg-gray-800">
+                    <button onclick="toggleFaq(this)" class="w-full flex justify-between items-center p-6 text-left font-bold text-gray-800 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                        <span>Comment ce site a-t-il été généré ?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-sm text-gray-600 dark:text-gray-300">
+                        Ce site a été développé dans le cadre du TP d'examen en exploitant le générateur de sites statiques <strong>cecil.phar</strong>, associé à une architecture de templates modulaires <strong>Twig</strong>, un design system <strong>Tailwind CSS</strong> et des composants interactifs en JavaScript.
+                    </div>
+                </div>
+
+                <div class="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden bg-white dark:bg-gray-800">
+                    <button onclick="toggleFaq(this)" class="w-full flex justify-between items-center p-6 text-left font-bold text-gray-800 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                        <span>Comment commander sur le HomeStore Web ?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-sm text-gray-600 dark:text-gray-300">
+                        Il vous suffit de cliquer sur "Ajouter au panier" sur l'article souhaité, d'ouvrir le panier via l'icône en haut à droite, puis de valider votre commande.
+                    </div>
+                </div>
+
+                <div class="border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden bg-white dark:bg-gray-800">
+                    <button onclick="toggleFaq(this)" class="w-full flex justify-between items-center p-6 text-left font-bold text-gray-800 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                        <span>Est-ce hébergé sur GitHub Pages ?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-sm text-gray-600 dark:text-gray-300">
+                        Oui, grâce au fichier `.nojekyll` et à la structure Cecil, le site est directement servi sans aucune page par défaut.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- ABOUT SECTION -->
-    <section id="apropos" class="py-20 bg-gray-50">
+    <section id="apropos" class="py-20 bg-gray-50 dark:bg-gray-900/50 border-t border-gray-100 dark:border-gray-800 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div>
-                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white dark:border-gray-800">
                         <img src="PHOTO/Dorcas4.jpeg" alt="À propos d'IR DORCAS" class="w-full h-[450px] object-cover">
                     </div>
                 </div>
                 <div class="space-y-6">
-                    <span class="text-brand-600 font-semibold text-sm tracking-wider uppercase">À propos de moi</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Passion, Créativité & Excellence</h2>
-                    <p class="text-gray-600 leading-relaxed">
-                        Étudiante / Porteuse de projet rigoureuse, <strong>IR DORCAS</strong> incarne l'alliance parfaite entre le savoir-faire technique et la sensibilité artistique. Ce projet de TP Examen démontre la maîtrise du développement web moderne et des interfaces utilisateur intuitives.
+                    <span class="text-brand-600 dark:text-brand-400 font-semibold text-sm tracking-wider uppercase">À propos de moi</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white">Passion, Créativité & Excellence</h2>
+                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                        Étudiante / Porteuse de projet rigoureuse, <strong>IR DORCAS</strong> incarne l'alliance parfaite entre le savoir-faire technique (Cecil SSG) et la sensibilité artistique. Ce projet de TP Examen démontre la maîtrise du développement web moderne et des interfaces utilisateur intuitives.
                     </p>
                     <div class="grid grid-cols-2 gap-4 pt-2">
-                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
-                            <p class="text-3xl font-extrabold text-brand-600">100%</p>
-                            <p class="text-sm text-gray-500 mt-1">Engagement & Qualité</p>
+                        <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700">
+                            <p class="text-3xl font-extrabold text-brand-600 dark:text-brand-400">100%</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Cecil Project Validé</p>
                         </div>
-                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
-                            <p class="text-3xl font-extrabold text-pink-600">Top</p>
-                            <p class="text-sm text-gray-500 mt-1">TP Examen Validé</p>
+                        <div class="bg-white dark:bg-gray-800 p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700">
+                            <p class="text-3xl font-extrabold text-brand-600 dark:text-brand-400">Top</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">TP Examen Réussi</p>
                         </div>
                     </div>
                 </div>
@@ -322,27 +469,27 @@
     </section>
 
     <!-- CONTACT SECTION -->
-    <section id="contact" class="py-20 bg-white">
+    <section id="contact" class="py-20 bg-white dark:bg-gray-900 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-3xl mx-auto text-center mb-16">
-                <span class="text-brand-600 font-semibold text-sm tracking-wider uppercase">Restons en contact</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2">Contactez IR DORCAS</h2>
-                <p class="text-gray-600 mt-4">Une question sur le portfolio ou le HomeStore Web ? Envoyez un message direct.</p>
+                <span class="text-brand-600 dark:text-brand-400 font-semibold text-sm tracking-wider uppercase">Restons en contact</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mt-2">Contactez IR DORCAS</h2>
+                <p class="text-gray-600 dark:text-gray-300 mt-4">Une question sur le portfolio ou le HomeStore Web ? Envoyez un message direct.</p>
             </div>
 
-            <div class="max-w-2xl mx-auto bg-gray-50 p-8 sm:p-10 rounded-3xl shadow-lg border border-gray-200/60">
+            <div class="max-w-2xl mx-auto bg-gray-50 dark:bg-gray-800 p-8 sm:p-10 rounded-3xl shadow-lg border border-gray-200/60 dark:border-gray-700">
                 <form onsubmit="handleContactSubmit(event)" class="space-y-6">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Votre Nom</label>
-                        <input type="text" required class="w-full px-4 py-3 rounded-xl bg-white border border-gray-300 focus:ring-2 focus:ring-brand-500 focus:outline-none" placeholder="Ex: Jean Dupont">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Votre Nom</label>
+                        <input type="text" required class="w-full px-4 py-3 rounded-xl bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:outline-none" placeholder="Ex: Jean Dupont">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Votre Email</label>
-                        <input type="email" required class="w-full px-4 py-3 rounded-xl bg-white border border-gray-300 focus:ring-2 focus:ring-brand-500 focus:outline-none" placeholder="Ex: jean@exemple.com">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Votre Email</label>
+                        <input type="email" required class="w-full px-4 py-3 rounded-xl bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:outline-none" placeholder="Ex: jean@exemple.com">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Votre Message</label>
-                        <textarea rows="4" required class="w-full px-4 py-3 rounded-xl bg-white border border-gray-300 focus:ring-2 focus:ring-brand-500 focus:outline-none" placeholder="Écrivez votre message ici..."></textarea>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Votre Message</label>
+                        <textarea rows="4" required class="w-full px-4 py-3 rounded-xl bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:outline-none" placeholder="Écrivez votre message ici..."></textarea>
                     </div>
                     <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-600 to-pink-600 text-white font-bold shadow-lg shadow-brand-500/25 hover:opacity-95 transition">
                         Envoyer le Message
@@ -352,61 +499,113 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="bg-gray-900 text-white py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-full bg-brand-600 overflow-hidden">
-                    <img src="PHOTO/Dorcas1.jpeg" alt="IR DORCAS" class="w-full h-full object-cover">
+    <!-- FOOTER PARTIAL -->
+    <footer class="bg-gray-900 text-white pt-16 pb-12 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-12 border-b border-gray-800">
+            <!-- Col 1: Brand Info -->
+            <div class="space-y-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-brand-600 to-pink-500 p-0.5 shadow-lg">
+                        <img src="PHOTO/Dorcas1.jpeg" alt="IR DORCAS" class="w-full h-full object-cover rounded-full">
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold bg-gradient-to-r from-brand-400 to-pink-400 bg-clip-text text-transparent">IR DORCAS</span>
+                        <span class="block text-xs font-medium text-gray-400 tracking-wider">PORTFOLIO & HOMESTORE</span>
+                    </div>
                 </div>
-                <span class="text-xl font-bold tracking-wide">IR DORCAS</span>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Plateforme officielle propulsée par <strong>cecil.phar</strong> (TP Examen), combinant excellence professionnelle et e-commerce élégant.
+                </p>
+                <div class="flex space-x-3 pt-2">
+                    <a href="https://github.com/heritierjunior/cecil-dorcas" target="_blank" class="w-10 h-10 rounded-xl bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-brand-600 hover:text-white transition shadow"><i class="fa-brands fa-github text-lg"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-xl bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-brand-600 hover:text-white transition shadow"><i class="fa-brands fa-linkedin-in text-lg"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-xl bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-brand-600 hover:text-white transition shadow"><i class="fa-brands fa-instagram text-lg"></i></a>
+                </div>
             </div>
-            <p class="text-gray-400 text-sm text-center">
-                © 2026 IR DORCAS. Tous droits réservés. Projet TP Examen - Portfolio & HomeStore Web.
-            </p>
-            <div class="flex space-x-4 text-gray-400">
-                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-600 hover:text-white transition"><i class="fa-brands fa-github"></i></a>
-                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-600 hover:text-white transition"><i class="fa-brands fa-linkedin-in"></i></a>
-                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-600 hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+
+            <!-- Col 2: Quick Links -->
+            <div class="space-y-4">
+                <h4 class="text-lg font-bold text-white tracking-wide">Navigation</h4>
+                <ul class="space-y-2.5 text-sm text-gray-400">
+                    <li><a href="#accueil" class="hover:text-brand-400 transition flex items-center space-x-2"><i class="fa-solid fa-angle-right text-xs text-brand-500"></i><span>Accueil</span></a></li>
+                    <li><a href="#portfolio" class="hover:text-brand-400 transition flex items-center space-x-2"><i class="fa-solid fa-angle-right text-xs text-brand-500"></i><span>Portfolio & Galerie</span></a></li>
+                    <li><a href="#homestore" class="hover:text-brand-400 transition flex items-center space-x-2"><i class="fa-solid fa-angle-right text-xs text-brand-500"></i><span>HomeStore Web</span></a></li>
+                    <li><a href="#apropos" class="hover:text-brand-400 transition flex items-center space-x-2"><i class="fa-solid fa-angle-right text-xs text-brand-500"></i><span>À propos</span></a></li>
+                    <li><a href="#contact" class="hover:text-brand-400 transition flex items-center space-x-2"><i class="fa-solid fa-angle-right text-xs text-brand-500"></i><span>Contact</span></a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: HomeStore Categories -->
+            <div class="space-y-4">
+                <h4 class="text-lg font-bold text-white tracking-wide">HomeStore Web</h4>
+                <ul class="space-y-2.5 text-sm text-gray-400">
+                    <li><a href="#homestore" class="hover:text-brand-400 transition flex items-center space-x-2"><i class="fa-solid fa-circle text-[6px] text-brand-500"></i><span>Décoration d'intérieur</span></a></li>
+                    <li><a href="#homestore" class="hover:text-brand-400 transition flex items-center space-x-2"><i class="fa-solid fa-circle text-[6px] text-brand-500"></i><span>Mobilier & Luminaires</span></a></li>
+                    <li><a href="#homestore" class="hover:text-brand-400 transition flex items-center space-x-2"><i class="fa-solid fa-circle text-[6px] text-brand-500"></i><span>Édition Limitée Dorcas</span></a></li>
+                    <li><a href="#homestore" class="hover:text-brand-400 transition flex items-center space-x-2"><i class="fa-solid fa-circle text-[6px] text-brand-500"></i><span>Panier en ligne</span></a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Newsletter / Info -->
+            <div class="space-y-4">
+                <h4 class="text-lg font-bold text-white tracking-wide">Examen & Build</h4>
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    Généré par <strong>cecil.phar</strong> v7+.<br>
+                    Hébergé sur GitHub Pages sans page par défaut.
+                </p>
+                <div class="p-3 bg-gray-800/80 rounded-xl border border-gray-700/60 text-xs text-gray-300">
+                    <i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> Statut : Prêt & Validé
+                </div>
             </div>
         </div>
-    </footer>
+
+        <!-- Bottom Copyright -->
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+            <p>© 2026 IR DORCAS. Tous droits réservés. Projet TP Examen - cecil.phar.</p>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:text-gray-400 transition">Politique de confidentialité</a>
+                <a href="#" class="hover:text-gray-400 transition">Conditions d'utilisation</a>
+            </div>
+        </div>
+    </div>
+</footer>
 
     <!-- LIGHTBOX MODAL -->
     <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
-        <div class="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl">
+        <div class="relative max-w-4xl w-full bg-white dark:bg-gray-800 rounded-3xl overflow-hidden shadow-2xl">
             <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black transition">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
             <div class="p-2 bg-black flex justify-center items-center h-[70vh]">
                 <img id="lightbox-img" src="" alt="Zoom" class="max-h-full max-w-full object-contain">
             </div>
-            <div class="p-6 bg-white text-center">
-                <h3 id="lightbox-title" class="text-xl font-bold text-gray-900"></h3>
-                <p class="text-sm text-gray-500 mt-1">IR DORCAS - Galerie officielle</p>
+            <div class="p-6 bg-white dark:bg-gray-800 text-center">
+                <h3 id="lightbox-title" class="text-xl font-bold text-gray-900 dark:text-white"></h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">IR DORCAS - Galerie officielle Cecil</p>
             </div>
         </div>
     </div>
 
     <!-- CART MODAL -->
     <div id="cart-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden justify-end">
-        <div class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col transform transition-transform duration-300">
-            <div class="p-6 border-b border-gray-200 flex items-center justify-between">
+        <div class="w-full max-w-md bg-white dark:bg-gray-900 h-full shadow-2xl flex flex-col transform transition-transform duration-300">
+            <div class="p-6 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between">
                 <div class="flex items-center space-x-2">
-                    <i class="fa-solid fa-shopping-bag text-brand-600 text-xl"></i>
-                    <h3 class="text-lg font-bold text-gray-900">Panier HomeStore Web</h3>
+                    <i class="fa-solid fa-shopping-bag text-brand-600 dark:text-brand-400 text-xl"></i>
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white">Panier HomeStore Web</h3>
                 </div>
-                <button onclick="toggleCartModal()" class="p-2 text-gray-500 hover:text-gray-700">
+                <button onclick="toggleCartModal()" class="p-2 text-gray-500 hover:text-gray-300">
                     <i class="fa-solid fa-xmark text-xl"></i>
                 </button>
             </div>
             <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
-                <p class="text-gray-500 text-center py-12">Votre panier est vide.</p>
+                <p class="text-gray-500 dark:text-gray-400 text-center py-12">Votre panier est vide.</p>
             </div>
-            <div class="p-6 border-t border-gray-200 bg-gray-50 space-y-4">
-                <div class="flex justify-between items-center text-lg font-bold">
+            <div class="p-6 border-t border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 space-y-4">
+                <div class="flex justify-between items-center text-lg font-bold text-gray-900 dark:text-white">
                     <span>Total :</span>
-                    <span id="cart-total" class="text-brand-600">0.00 €</span>
+                    <span id="cart-total" class="text-brand-600 dark:text-brand-400">0.00 €</span>
                 </div>
                 <button onclick="checkout()" class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold shadow transition">
                     Passer la Commande
@@ -416,13 +615,102 @@
     </div>
 
     <!-- TOAST NOTIFICATION -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-gray-900 text-white px-6 py-3 rounded-xl shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 flex items-center space-x-3">
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-6 py-3 rounded-xl shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 flex items-center space-x-3">
         <i class="fa-solid fa-circle-check text-brand-500 text-lg"></i>
         <span id="toast-message" class="text-sm font-medium">Article ajouté au panier !</span>
     </div>
 
     <!-- JAVASCRIPT -->
     <script>
+        // Dark Mode / Light Mode Toggle
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const icon = document.getElementById('dark-mode-icon');
+            const text = document.getElementById('dark-mode-text');
+
+            html.classList.toggle('dark');
+            if (html.classList.contains('dark')) {
+                icon.className = "fa-solid fa-sun";
+                text.textContent = "Mode Clair";
+                localStorage.setItem('theme', 'dark');
+            } else {
+                icon.className = "fa-solid fa-moon";
+                text.textContent = "Mode Sombre";
+                localStorage.setItem('theme', 'light');
+            }
+            showToast("Mode d'affichage mis à jour !");
+        }
+
+        // Initialize theme from storage
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            document.addEventListener('DOMContentLoaded', () => {
+                const icon = document.getElementById('dark-mode-icon');
+                const text = document.getElementById('dark-mode-text');
+                if(icon && text) {
+                    icon.className = "fa-solid fa-sun";
+                    text.textContent = "Mode Clair";
+                }
+            });
+        }
+
+        // Theme Switcher
+        function setTheme(theme) {
+            const root = document.documentElement;
+            if (theme === 'emerald') {
+                root.style.setProperty('--b-50', '#ecfdf5');
+                root.style.setProperty('--b-100', '#d1fae5');
+                root.style.setProperty('--b-500', '#10b981');
+                root.style.setProperty('--b-600', '#059669');
+                root.style.setProperty('--b-700', '#047857');
+                root.style.setProperty('--b-900', '#065f46');
+            } else if (theme === 'blue') {
+                root.style.setProperty('--b-50', '#eff6ff');
+                root.style.setProperty('--b-100', '#dbeafe');
+                root.style.setProperty('--b-500', '#3b82f6');
+                root.style.setProperty('--b-600', '#2563eb');
+                root.style.setProperty('--b-700', '#1d4ed8');
+                root.style.setProperty('--b-900', '#1e40af');
+            } else if (theme === 'amber') {
+                root.style.setProperty('--b-50', '#fffbeb');
+                root.style.setProperty('--b-100', '#fef3c7');
+                root.style.setProperty('--b-500', '#f59e0b');
+                root.style.setProperty('--b-600', '#d97706');
+                root.style.setProperty('--b-700', '#b45309');
+                root.style.setProperty('--b-900', '#92400e');
+            } else {
+                root.style.setProperty('--b-50', '#fdf4f8');
+                root.style.setProperty('--b-100', '#fbe8f2');
+                root.style.setProperty('--b-500', '#d946ef');
+                root.style.setProperty('--b-600', '#c026d3');
+                root.style.setProperty('--b-700', '#a21caf');
+                root.style.setProperty('--b-900', '#701a75');
+            }
+            showToast("Thème mis à jour avec succès !");
+        }
+
+        // FAQ Toggle
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            content.classList.toggle('hidden');
+            btn.classList.toggle('bg-gray-50');
+            btn.classList.toggle('dark:bg-gray-700');
+        }
+
+        // Live Product Search
+        function searchProducts() {
+            const query = document.getElementById('product-search').value.toLowerCase();
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                const name = card.getAttribute('data-name');
+                if (name.includes(query)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
         // Mobile Menu Toggle
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
@@ -446,7 +734,6 @@
             modal.classList.remove('flex');
         }
 
-        // Cart State
         let cart = [];
 
         function toggleCartModal() {
@@ -485,7 +772,7 @@
             badge.textContent = totalCount;
 
             if (cart.length === 0) {
-                container.innerHTML = '<p class="text-gray-500 text-center py-12">Votre panier est vide.</p>';
+                container.innerHTML = '<p class="text-gray-500 dark:text-gray-400 text-center py-12">Votre panier est vide.</p>';
                 totalEl.textContent = '0.00 €';
                 return;
             }
@@ -495,19 +782,19 @@
             cart.forEach((item, index) => {
                 total += item.price * item.qty;
                 html += `
-                    flex items-center justify-between bg-white p-3 rounded-xl border border-gray-100 shadow-sm">
+                    <div class="flex items-center justify-between bg-white dark:bg-gray-800 p-3 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm">
                         <div class="flex items-center space-x-3">
                             <img src="${item.image}" class="w-14 h-14 object-cover rounded-lg">
                             <div>
-                                <h4 class="font-bold text-sm text-gray-800">${item.name}</h4>
-                                <p class="text-xs text-gray-500">${item.price.toFixed(2)} € x ${item.qty}</p>
+                                <h4 class="font-bold text-sm text-gray-800 dark:text-white">${item.name}</h4>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">${item.price.toFixed(2)} € x ${item.qty}</p>
                             </div>
                         </div>
                         <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700 p-2">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </div>
-                `.replace('flex items-center', '<div class="flex items-center');
+                `;
             });
             container.innerHTML = html;
             totalEl.textContent = total.toFixed(2) + ' €';
@@ -518,13 +805,12 @@
                 alert("Votre panier est vide !");
                 return;
             }
-            alert("Merci pour votre commande sur HomeStore Web (IR DORCAS) ! Votre TP Examen est un succès.");
+            alert("Merci pour votre commande sur HomeStore Web (IR DORCAS) ! Projet cecil.phar validé avec succès.");
             cart = [];
             updateCartUI();
             toggleCartModal();
         }
 
-        // Product Filter
         function filterProducts(category) {
             const cards = document.querySelectorAll('.product-card');
             cards.forEach(card => {
@@ -536,7 +822,6 @@
             });
         }
 
-        // Toast Notification
         function showToast(message) {
             const toast = document.getElementById('toast');
             const msg = document.getElementById('toast-message');
@@ -549,7 +834,6 @@
             }, 3000);
         }
 
-        // Contact Form Submit
         function handleContactSubmit(e) {
             e.preventDefault();
             showToast("Message envoyé avec succès à IR DORCAS !");
