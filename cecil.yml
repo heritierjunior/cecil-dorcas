@@ -1,8 +1,7 @@
 title: "IR DORCAS"
 tagline: "Portfolio & HomeStore Web"
 description: "Site officiel d'IR DORCAS combinant Portfolio et HomeStore Web - TP Examen"
-language: fr
-baseurl: 'https://votre-username.github.io/votre-repo/'
+baseurl: 'https://heritierjunior.github.io/cecil-dorcas/'
 theme: ~
 output:
   filename: index.html
