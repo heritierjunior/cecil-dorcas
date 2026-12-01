@@ -61,12 +61,6 @@
                     <button onclick="setTheme('blue')" class="w-3.5 h-3.5 rounded-full bg-blue-600 hover:scale-110 transition" title="Bleu"></button>
                     <button onclick="setTheme('amber')" class="w-3.5 h-3.5 rounded-full bg-amber-600 hover:scale-110 transition" title="Ambre"></button>
                 </div>
-                <div class="h-3 w-px bg-gray-700"></div>
-                <!-- Dark Mode / Light Mode Toggle Button -->
-                <button onclick="toggleDarkMode()" class="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-gray-800 hover:bg-gray-700 text-brand-400 font-medium transition shadow">
-                    <i id="dark-mode-icon" class="fa-solid fa-moon"></i>
-                    <span id="dark-mode-text">Mode Sombre</span>
-                </button>
             </div>
         </div>
     </div>
@@ -140,7 +134,7 @@
             <div class="text-center max-w-3xl mx-auto mb-16">
                 <span class="text-brand-600 dark:text-brand-400 font-semibold text-sm tracking-wider uppercase">Mon Portfolio</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mt-2">Galerie & Réalisations Officielles</h2>
-                <p class="text-gray-600 dark:text-gray-300 mt-4">Cliquez sur une photo pour l'agrandir en mode plein écran (Lightbox) et découvrir les détails.</p>
+                <p class="text-gray-600 dark:text-gray-300 mt-4">Cliquez sur une photo pour l'agrandir en mode plein écran (Lightbox) et profiter des 5 fonctions interactives (Télécharger, Partager, Favoris, Plein écran, Lien).</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -446,18 +440,43 @@
     <!-- FOOTER PARTIAL -->
     {% include 'partials/footer.html.twig' %}
 
-    <!-- LIGHTBOX MODAL -->
+    <!-- LIGHTBOX MODAL WITH 5 FUNCTIONS -->
     <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
         <div class="relative max-w-4xl w-full bg-white dark:bg-gray-800 rounded-3xl overflow-hidden shadow-2xl">
             <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black transition">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
-            <div class="p-2 bg-black flex justify-center items-center h-[70vh]">
+            <div class="p-2 bg-black flex justify-center items-center h-[65vh]">
                 <img id="lightbox-img" src="" alt="Zoom" class="max-h-full max-w-full object-contain">
             </div>
-            <div class="p-6 bg-white dark:bg-gray-800 text-center">
-                <h3 id="lightbox-title" class="text-xl font-bold text-gray-900 dark:text-white"></h3>
-                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">IR DORCAS - Galerie officielle Cecil</p>
+            <div class="p-6 bg-white dark:bg-gray-800 text-center space-y-4">
+                <div>
+                    <h3 id="lightbox-title" class="text-xl font-bold text-gray-900 dark:text-white"></h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">IR DORCAS - Galerie officielle Cecil</p>
+                </div>
+                <!-- 5 Actions Toolbar -->
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button onclick="downloadImage()" class="flex items-center space-x-2 px-4 py-2 rounded-xl bg-gray-100 dark:bg-gray-700 hover:bg-brand-50 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 text-xs font-semibold transition" title="Télécharger l'image">
+                        <i class="fa-solid fa-download text-brand-600"></i>
+                        <span>Télécharger</span>
+                    </button>
+                    <button onclick="shareImage()" class="flex items-center space-x-2 px-4 py-2 rounded-xl bg-gray-100 dark:bg-gray-700 hover:bg-brand-50 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 text-xs font-semibold transition" title="Partager">
+                        <i class="fa-solid fa-share-nodes text-brand-600"></i>
+                        <span>Partager</span>
+                    </button>
+                    <button id="fav-btn" onclick="toggleFavorite()" class="flex items-center space-x-2 px-4 py-2 rounded-xl bg-gray-100 dark:bg-gray-700 hover:bg-brand-50 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 text-xs font-semibold transition" title="Ajouter aux favoris">
+                        <i class="fa-solid fa-heart text-red-500"></i>
+                        <span id="fav-text">Favoris</span>
+                    </button>
+                    <button onclick="toggleFullscreenImage()" class="flex items-center space-x-2 px-4 py-2 rounded-xl bg-gray-100 dark:bg-gray-700 hover:bg-brand-50 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 text-xs font-semibold transition" title="Plein écran">
+                        <i class="fa-solid fa-expand text-brand-600"></i>
+                        <span>Plein écran</span>
+                    </button>
+                    <button onclick="copyImageLink()" class="flex items-center space-x-2 px-4 py-2 rounded-xl bg-gray-100 dark:bg-gray-700 hover:bg-brand-50 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 text-xs font-semibold transition" title="Copier le lien direct">
+                        <i class="fa-solid fa-link text-brand-600"></i>
+                        <span>Copier lien</span>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -470,7 +489,7 @@
                     <i class="fa-solid fa-shopping-bag text-brand-600 dark:text-brand-400 text-xl"></i>
                     <h3 class="text-lg font-bold text-gray-900 dark:text-white">Panier HomeStore Web</h3>
                 </div>
-                <button onclick="toggleCartModal()" class="p-2 text-gray-500 hover:text-gray-300">
+                <button onclick="toggleCartModal()" class="p-2 text-gray-500 dark:text-gray-300">
                     <i class="fa-solid fa-xmark text-xl"></i>
                 </button>
             </div>
@@ -497,6 +516,66 @@
 
     <!-- JAVASCRIPT -->
     <script>
+        // Lightbox 5 Functions: Download, Share, Favorite, Fullscreen, Copy Link
+        function downloadImage() {
+            const img = document.getElementById('lightbox-img');
+            const a = document.createElement('a');
+            a.href = img.src;
+            a.download = 'ir-dorcas-photo.jpeg';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast("Téléchargement de l'image démarré !");
+        }
+
+        function shareImage() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'IR DORCAS - Portfolio',
+                    text: document.getElementById('lightbox-title').textContent,
+                    url: window.location.href
+                }).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                showToast("Lien copié dans le presse-papier !");
+            }
+        }
+
+        let isFav = false;
+        function toggleFavorite() {
+            isFav = !isFav;
+            const btn = document.getElementById('fav-btn');
+            const txt = document.getElementById('fav-text');
+            if (isFav) {
+                btn.classList.add('bg-red-500', 'text-white');
+                btn.classList.remove('bg-gray-100', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-200');
+                txt.textContent = 'Favoris (1)';
+                showToast("Ajouté à vos favoris ❤️ !");
+            } else {
+                btn.classList.remove('bg-red-500', 'text-white');
+                btn.classList.add('bg-gray-100', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-200');
+                txt.textContent = 'Favoris';
+                showToast("Retiré des favoris.");
+            }
+        }
+
+        function toggleFullscreenImage() {
+            const img = document.getElementById('lightbox-img');
+            if (img.requestFullscreen) {
+                img.requestFullscreen();
+            } else if (img.webkitRequestFullscreen) {
+                img.webkitRequestFullscreen();
+            }
+            showToast("Mode plein écran activé.");
+        }
+
+        function copyImageLink() {
+            const img = document.getElementById('lightbox-img');
+            const absoluteUrl = window.location.origin + '/' + img.getAttribute('src');
+            navigator.clipboard.writeText(absoluteUrl);
+            showToast("Lien direct de l'image copié !");
+        }
+
         // Dark Mode / Light Mode Toggle
         function toggleDarkMode() {
             const html = document.documentElement;
@@ -516,7 +595,6 @@
             showToast("Mode d'affichage mis à jour !");
         }
 
-        // Initialize theme from storage
         if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
             document.addEventListener('DOMContentLoaded', () => {
