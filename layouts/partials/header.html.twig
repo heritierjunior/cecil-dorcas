@@ -1,0 +1,46 @@
+<header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-gray-200 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <a href="#" class="flex items-center space-x-3 group">
+            <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-brand-600 to-pink-500 p-0.5 shadow-md">
+                <img src="PHOTO/Dorcas1.jpeg" alt="IR DORCAS" class="w-full h-full object-cover rounded-full">
+            </div>
+            <div>
+                <span class="text-xl font-extrabold bg-gradient-to-r from-brand-700 to-pink-600 bg-clip-text text-transparent">IR DORCAS</span>
+                <span class="block text-xs font-medium text-gray-500 tracking-wider">PORTFOLIO & HOMESTORE</span>
+            </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center space-x-8 font-medium text-sm">
+            <a href="#accueil" class="text-gray-700 hover:text-brand-600 transition">Accueil</a>
+            <a href="#portfolio" class="text-gray-700 hover:text-brand-600 transition">Portfolio</a>
+            <a href="#homestore" class="text-gray-700 hover:text-brand-600 transition">HomeStore Web</a>
+            <a href="#apropos" class="text-gray-700 hover:text-brand-600 transition">À propos</a>
+            <a href="#contact" class="text-gray-700 hover:text-brand-600 transition">Contact</a>
+        </nav>
+
+        <!-- Actions / Cart Button -->
+        <div class="flex items-center space-x-4">
+            <button onclick="toggleCartModal()" class="relative p-2.5 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 transition" title="Panier HomeStore">
+                <i class="fa-solid fa-shopping-bag text-lg"></i>
+                <span id="cart-badge" class="absolute -top-1 -right-1 bg-brand-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+            </button>
+            <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-gradient-to-r from-brand-600 to-pink-600 text-white font-semibold text-sm shadow-lg shadow-brand-500/25 hover:opacity-95 transition">
+                Me Contacter
+            </a>
+            <!-- Mobile Menu Button -->
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-gray-700 hover:text-brand-600">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-6 py-4 space-y-3 shadow-lg">
+        <a href="#accueil" onclick="toggleMobileMenu()" class="block text-gray-700 font-medium hover:text-brand-600">Accueil</a>
+        <a href="#portfolio" onclick="toggleMobileMenu()" class="block text-gray-700 font-medium hover:text-brand-600">Portfolio</a>
+        <a href="#homestore" onclick="toggleMobileMenu()" class="block text-gray-700 font-medium hover:text-brand-600">HomeStore Web</a>
+        <a href="#apropos" onclick="toggleMobileMenu()" class="block text-gray-700 font-medium hover:text-brand-600">À propos</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="block text-gray-700 font-medium hover:text-brand-600">Contact</a>
+    </div>
+</header>

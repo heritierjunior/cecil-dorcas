@@ -1,0 +1,8 @@
+title: "IR DORCAS"
+tagline: "Portfolio & HomeStore Web"
+description: "Site officiel d'IR DORCAS combinant Portfolio et HomeStore Web - TP Examen"
+language: fr
+baseurl: 'https://votre-username.github.io/votre-repo/'
+theme: ~
+output:
+  filename: index.html
