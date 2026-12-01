@@ -1,4 +1,4 @@
-<header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-gray-200 shadow-sm transition-all duration-300">
+<header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-gray-200 dark:border-gray-800 shadow-sm transition-all duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         <a href="#" class="flex items-center space-x-3 group">
             <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-brand-600 to-pink-500 p-0.5 shadow-md">
@@ -6,22 +6,28 @@
             </div>
             <div>
                 <span class="text-xl font-extrabold bg-gradient-to-r from-brand-700 to-pink-600 bg-clip-text text-transparent">IR DORCAS</span>
-                <span class="block text-xs font-medium text-gray-500 tracking-wider">PORTFOLIO & HOMESTORE</span>
+                <span class="block text-xs font-medium text-gray-500 dark:text-gray-400 tracking-wider">PORTFOLIO & HOMESTORE</span>
             </div>
         </a>
 
         <!-- Desktop Nav -->
-        <nav class="hidden md:flex items-center space-x-8 font-medium text-sm">
-            <a href="#accueil" class="text-gray-700 hover:text-brand-600 transition">Accueil</a>
-            <a href="#portfolio" class="text-gray-700 hover:text-brand-600 transition">Portfolio</a>
-            <a href="#homestore" class="text-gray-700 hover:text-brand-600 transition">HomeStore Web</a>
-            <a href="#apropos" class="text-gray-700 hover:text-brand-600 transition">À propos</a>
-            <a href="#contact" class="text-gray-700 hover:text-brand-600 transition">Contact</a>
+        <nav class="hidden md:flex items-center space-x-6 font-medium text-sm">
+            <a href="#accueil" class="text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition">Accueil</a>
+            <a href="#portfolio" class="text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition">Portfolio</a>
+            <a href="#homestore" class="text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition">HomeStore Web</a>
+            <a href="#apropos" class="text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition">À propos</a>
+            <a href="#contact" class="text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition">Contact</a>
+
+            <!-- Dark Mode Toggle Button in Menu -->
+            <button onclick="toggleDarkMode()" class="flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200 font-medium transition shadow-sm border border-gray-200 dark:border-gray-700" title="Basculer Mode Sombre / Clair">
+                <i id="dark-mode-icon" class="fa-solid fa-moon text-brand-500"></i>
+                <span id="dark-mode-text">Thème</span>
+            </button>
         </nav>
 
         <!-- Actions / Cart Button -->
         <div class="flex items-center space-x-4">
-            <button onclick="toggleCartModal()" class="relative p-2.5 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 transition" title="Panier HomeStore">
+            <button onclick="toggleCartModal()" class="relative p-2.5 rounded-full bg-brand-50 dark:bg-gray-800 hover:bg-brand-100 dark:hover:bg-gray-700 text-brand-700 dark:text-brand-300 transition" title="Panier HomeStore">
                 <i class="fa-solid fa-shopping-bag text-lg"></i>
                 <span id="cart-badge" class="absolute -top-1 -right-1 bg-brand-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
             </button>
@@ -29,18 +35,22 @@
                 Me Contacter
             </a>
             <!-- Mobile Menu Button -->
-            <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-gray-700 hover:text-brand-600">
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-gray-700 dark:text-gray-300 hover:text-brand-600">
                 <i class="fa-solid fa-bars text-xl"></i>
             </button>
         </div>
     </div>
 
     <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-6 py-4 space-y-3 shadow-lg">
-        <a href="#accueil" onclick="toggleMobileMenu()" class="block text-gray-700 font-medium hover:text-brand-600">Accueil</a>
-        <a href="#portfolio" onclick="toggleMobileMenu()" class="block text-gray-700 font-medium hover:text-brand-600">Portfolio</a>
-        <a href="#homestore" onclick="toggleMobileMenu()" class="block text-gray-700 font-medium hover:text-brand-600">HomeStore Web</a>
-        <a href="#apropos" onclick="toggleMobileMenu()" class="block text-gray-700 font-medium hover:text-brand-600">À propos</a>
-        <a href="#contact" onclick="toggleMobileMenu()" class="block text-gray-700 font-medium hover:text-brand-600">Contact</a>
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 px-6 py-4 space-y-3 shadow-lg">
+        <a href="#accueil" onclick="toggleMobileMenu()" class="block text-gray-700 dark:text-gray-300 font-medium hover:text-brand-600">Accueil</a>
+        <a href="#portfolio" onclick="toggleMobileMenu()" class="block text-gray-700 dark:text-gray-300 font-medium hover:text-brand-600">Portfolio</a>
+        <a href="#homestore" onclick="toggleMobileMenu()" class="block text-gray-700 dark:text-gray-300 font-medium hover:text-brand-600">HomeStore Web</a>
+        <a href="#apropos" onclick="toggleMobileMenu()" class="block text-gray-700 dark:text-gray-300 font-medium hover:text-brand-600">À propos</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="block text-gray-700 dark:text-gray-300 font-medium hover:text-brand-600">Contact</a>
+        <button onclick="toggleDarkMode(); toggleMobileMenu();" class="w-full flex items-center justify-center space-x-2 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 font-medium">
+            <i class="fa-solid fa-moon text-brand-500"></i>
+            <span>Changer de Thème (Sombre / Clair)</span>
+        </button>
     </div>
 </header>
