@@ -1,4 +1,4 @@
-# IR DORCAS - Projet Cecil (`cecil.phar`) & HomeStore Web (TP Examen)
+IR DORCAS - Projet Cecil (`cecil.phar`) & HomeStore Web (TP Examen)
 
 Application web construite avec le générateur de sites statiques **Cecil (`cecil.phar`)**, combinant un **Portfolio Professionnel** et une **Boutique HomeStore Web**, dédiée à **IR DORCAS**.
 
